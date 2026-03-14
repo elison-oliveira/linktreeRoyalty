@@ -3,67 +3,150 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Royalty.tic - Links</title>
+    <title>Royalty.tic | Tecnologia e Inovação</title>
 
     <script src="https://cdn.tailwindcss.com"></script>
     
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        royalty: {
+                            dark: '#002B5B',
+                            teal: '#007B92',
+                            cyan: '#00B4D8',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
     <style>
         body {
-            font-family: 'Inter', sans-serif;
+            /* Fundo moderno: cinza muito claro com um leve ruído/padrão */
+            background-color: #f8fafc;
+            background-image: 
+                radial-gradient(at 0% 0%, hsla(196,100%,79%,0.15) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, hsla(212,100%,24%,0.1) 0px, transparent 50%);
+            background-attachment: fixed;
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .btn-modern {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .btn-modern:hover {
+            transform: scale(1.02) translateY(-2px);
+        }
+        
+        /* Animação suave para o avatar */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+            100% { transform: translateY(0px); }
+        }
+        .avatar-float {
+            animation: float 4s ease-in-out infinite;
         }
     </style>
 </head>
-<body class="bg-white text-black min-h-screen flex flex-col items-center">
+<body class="text-slate-800 min-h-screen flex flex-col items-center selection:bg-royalty-cyan selection:text-white">
 
-    <div class="w-full">
-        <img src="https://images.unsplash.com/photo-1605379399642-870262d3d051?q=80&w=1470&auto=format&fit=crop" 
-             alt="Banner da Empresa" 
-             class="w-full h-40 md:h-48 object-cover">
+    <div class="w-full h-48 bg-gradient-to-br from-royalty-dark via-royalty-teal to-royalty-cyan relative overflow-hidden">
+        <div class="absolute inset-0 opacity-[0.05]" style="background-image: url('https://www.transparenttextures.com/patterns/circuit-board.png'); mix-blend-mode: overlay;"></div>
+        <div class="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-black/20 to-transparent"></div>
     </div>
 
-    <main class="w-full max-w-sm mx-auto flex flex-col items-center px-6 pb-10 -mt-20">
+    <main class="w-full max-w-md mx-auto flex flex-col items-center px-6 pb-12 -mt-24 z-10">
         
-        <img src="LogoRoyalty.png" 
-             alt="Logo Royalty.tic" 
-             class="w-40 h-40 rounded-full border-4 border-white shadow-lg"
-             onerror="this.src='https://placehold.co/160x160/EEEEEE/333333?text=Logo'; this.onerror=null;">
+        <div class="relative group avatar-float">
+            <div class="absolute -inset-1 bg-gradient-to-r from-royalty-cyan to-royalty-dark rounded-full blur opacity-25 group-hover:opacity-50 transition duration-500"></div>
+            <img src="LogoRoyaltytic.png" 
+                 alt="Logo Royalty.tic" 
+                 class="relative w-36 h-36 rounded-full border-[3px] border-white shadow-xl bg-white object-contain p-2"
+                 onerror="this.src='https://placehold.co/160x160/002B5B/00B4D8?text=Royalty'; this.onerror=null;">
+            <div class="absolute bottom-2 right-2 flex items-center justify-center w-7 h-7 bg-emerald-500 border-[3px] border-white rounded-full shadow-md">
+                <div class="w-2.5 h-2.5 bg-white rounded-full animate-pulse"></div>
+            </div>
+        </div>
         
-        <h1 class="text-3xl font-bold text-gray-900 mt-6">
-            Royalty.tic
-        </h1>
-        <p class="text-sm text-gray-600 mt-1">
-            Desenvolvimento de Software
-        </p>
+        <div class="text-center mt-5 mb-8">
+            <h1 class="text-3xl font-extrabold text-royalty-dark tracking-tight">
+                Royalty.tic
+            </h1>
+            <div class="inline-flex items-center gap-1.5 bg-royalty-cyan/10 border border-royalty-cyan/20 text-royalty-teal px-3 py-1 rounded-full mt-2 text-xs font-semibold uppercase tracking-wide">
+                <i class="ph-fill ph-rocket-launch text-sm"></i>
+                Tecnologia e Inovação
+            </div>
+            <p class="text-slate-500 text-sm mt-4 font-medium leading-relaxed max-w-[280px] mx-auto">
+                Desenvolvimento de Sistemas sob medida, SaaS e Consultoria Especializada.
+            </p>
+        </div>
 
-        <div class="w-full space-y-4 mt-8">
+        <div class="w-full space-y-3.5">
             
-            <a href="https://v0-royalty-tic-landing-page.vercel.app/" 
-               class="block w-full bg-gray-900 hover:bg-gray-800 text-white font-semibold py-3 px-6 rounded-lg shadow-md transition duration-300 ease-in-out transform hover:-translate-y-1 text-center">
-                Nossos Serviços
+            <a href="https://v0-royalty-tic-landing-page-j7.vercel.app/" 
+               class="btn-modern group flex items-center justify-between w-full bg-royalty-dark text-white font-semibold p-4 rounded-2xl shadow-lg shadow-royalty-dark/20 hover:shadow-royalty-dark/40 border border-white/10">
+                <div class="flex items-center gap-3">
+                    <div class="bg-white/10 p-2 rounded-xl text-royalty-cyan group-hover:bg-royalty-cyan group-hover:text-white transition-colors">
+                        <i class="ph ph-terminal-window text-xl"></i>
+                    </div>
+                    <span>Nossos Serviços</span>
+                </div>
+                <i class="ph ph-caret-right text-white/50 group-hover:text-white transition-colors"></i>
             </a>
             
             <a href="https://www.instagram.com/royalty.tic/" 
-               class="block w-full bg-gray-900 hover:bg-gray-800 text-white font-semibold py-3 px-6 rounded-lg shadow-md transition duration-300 ease-in-out transform hover:-translate-y-1 text-center">
-                Veja nosso Portfólio
+               class="btn-modern group flex items-center justify-between w-full glass-card text-slate-700 font-semibold p-4 rounded-2xl shadow-sm hover:shadow-md border border-slate-200/60 hover:border-royalty-cyan/30">
+                <div class="flex items-center gap-3">
+                    <div class="bg-slate-100 p-2 rounded-xl text-slate-600 group-hover:text-royalty-teal transition-colors">
+                        <i class="ph ph-instagram-logo text-xl"></i>
+                    </div>
+                    <span>Veja nosso Portfólio</span>
+                </div>
+                <i class="ph ph-arrow-up-right text-slate-400 group-hover:text-royalty-teal transition-colors"></i>
             </a>
             
-            <a href="https://wa.me/5581989019405?text=Olá,%20gostaria%20de%20saber%20mais%20sobre%20os%20serviços%20da%20Royalty.tic" 
-               class="block w-full bg-gray-900 hover:bg-gray-800 text-white font-semibold py-3 px-6 rounded-lg shadow-md transition duration-300 ease-in-out transform hover:-translate-y-1 text-center">
-                Entre em Contato
+            <a href="https://wa.me/5581989019405" 
+               class="btn-modern group flex items-center justify-between w-full bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-semibold p-4 rounded-2xl shadow-lg shadow-emerald-500/20 hover:shadow-emerald-500/40">
+                <div class="flex items-center gap-3">
+                    <div class="bg-white/20 p-2 rounded-xl">
+                        <i class="ph ph-whatsapp-logo text-xl"></i>
+                    </div>
+                    <span>Fale Conosco no WhatsApp</span>
+                </div>
+                <div class="w-2 h-2 rounded-full bg-white opacity-50 group-hover:opacity-100 animate-ping"></div>
             </a>
 
         </div>
         
-        <div class="mt-10 text-gray-600">
-            <p class="text-xs">© 2025 Royalty.tic. Todos os direitos reservados.</p>
+        <div class="mt-10 text-center space-y-2">
+            <p class="text-[11px] font-bold text-slate-400 uppercase tracking-[0.2em]">
+                Impactando negócios através de código
+            </p>
+            <p class="text-xs text-slate-400/80">
+                © 2026 Royalty.tic. Todos os direitos reservados.
+            </p>
         </div>
 
     </main>
 
 </body>
 </html>
-
